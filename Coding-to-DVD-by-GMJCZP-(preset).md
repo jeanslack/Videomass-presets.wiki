@@ -1,8 +1,12 @@
+### This preset was included in [Presets_supplied_with_Videomass](https://github.com/jeanslack/Videomass-presets/tree/master/Presets_supplied_with_Videomass)   
+
 As suggested in this [issue](https://github.com/jeanslack/Videomass-presets/issues/2), I have created a new preset for Videomass that allows you to encode/convert video to MPEG2 in the best possible quality for DVD making. The original source and full discussion can be found in this forum: https://forum.doom9.org/showthread.php?t=174620
 
 Given the possible range of settings, the many combinations for different use cases and the interesting information content, I thought it appropriate to create a script in bash starting from the original one on this page: https://forum.doom9.org/showthread.php?p=1809116#post1809116
 
-Save the following code (for example `GMJCZP.sh`) and give it execute permissions. Then try the various settings and save them as profiles on the Videomass presets manager.
+Save the following script (for example `GMJCZP.sh`) and give it execute permissions. 
+
+In this script you can find a lot of settings for different quality targets that you can adapt to specific profiles.
 
 ```bash
 #!/bin/bash
