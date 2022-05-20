@@ -1,12 +1,12 @@
-### This preset was included in [Presets_supplied_with_Videomass](https://github.com/jeanslack/Videomass-presets/tree/master/Presets_supplied_with_Videomass)   
+### This preset was already included in [Presets_supplied_with_Videomass](https://github.com/jeanslack/Videomass-presets/tree/master/Presets_supplied_with_Videomass) v0.9    
 
 As suggested in this [issue](https://github.com/jeanslack/Videomass-presets/issues/2), I have created a new preset for Videomass that allows you to encode/convert video to MPEG2 in the best possible quality for DVD making. The original source and full discussion can be found in this forum: https://forum.doom9.org/showthread.php?t=174620
 
 Given the possible range of settings, the many combinations for different use cases and the interesting information content, I thought it appropriate to create a script in bash starting from the original one on this page: https://forum.doom9.org/showthread.php?p=1809116#post1809116
 
-Save the following script (for example `GMJCZP.sh`) and give it execute permissions. 
+Save the following script (for example `GMJCZP.sh`) and give it execute permissions. You can use the script to convert directly but you can also use it to generate the code to paste on the Videomass preset manager (please see USAGE on script).
 
-In this script you can find a lot of settings for different quality targets that you can adapt to specific profiles.
+In this script you can find a lot of settings for different quality targets that you can adapt to specific profiles. There are currently 13 combinations for matrices.
 
 ```bash
 #!/bin/bash
@@ -28,23 +28,36 @@ In this script you can find a lot of settings for different quality targets that
 #     Thanks to GMJCZP, ALEX-KID, manono, Didée, hank315, Fishman0919 and manolito!
 #
 # USAGE: 
-#    GMJCZP.sh 'inputvideo' 'outputname'
+#    To generate the code for the Viodeomass preset manager, type
+#    ./GMJCZP.sh
+#
+#    Use this script to start the conversion directly, type
+#    ./GMJCZP.sh 'inputvideo' 'outputname'
 #
 ###################################################################
 
 # set -x  # Print commands and their arguments as they are executed.
 set -e  # Exit immediately if a command exits with a non-zero status.
 
-echo -e '----------------------------------------------------------------------'
-echo -e '              FFMPEG MPEG2 Profile (video output only)'
-echo -e '                  GMJCZP, version 4.2, 27/06/2021'
-echo -e '----------------------------------------------------------------------'
-
 #---------------------------------------------------------------
 #                      Source and target files
 #---------------------------------------------------------------
 SOURCEFILE="$1"  # source video
-TARGETFILE="$2.m2v"  # target file
+
+if [ "$2" == "" ]; then
+    TARGETFILE=""  # target file
+    echo -e '----------------------------------------------------------------------'
+    echo -e '              FFMPEG MPEG2 Profile (video output only)'
+    echo -e '                  GMJCZP, version 4.2, 27/06/2021'
+    echo -e '     Please, Copy and paste code for Videomass preset manager'
+    echo -e '----------------------------------------------------------------------'
+else
+    TARGETFILE="$2.m2v"  # target file
+    echo -e '----------------------------------------------------------------------'
+    echo -e '              FFMPEG MPEG2 Profile (video output only)'
+    echo -e '                  GMJCZP, version 4.2, 27/06/2021'
+    echo -e '----------------------------------------------------------------------'
+fi
 
 #---------------------------------------------------------------
 #                      Rate control settings
@@ -208,10 +221,19 @@ E_INTER=16,20,24,28,36,42,46,52,20,24,28,36,42,46,52,58,24,28,36,42,46,52,58,62,
 #---------------------------------------------------------------
 #                      FFmpeg CLI
 #---------------------------------------------------------------
-# First pass
-ffmpeg -hide_banner -i "${SOURCEFILE}" -pass 1 -vcodec mpeg2video -maxrate $VBV_MBR -bufsize $VBV_MBS -g $E_MIK -bf $E_MBF -bidir_refine 0 -b_strategy $E_ABF -brd_scale $E_SBF -b_sensitivity $E_DBF -dc $E_DC -q:v $E_FQ -intra_vlc true -intra_matrix $E_INTRA -inter_matrix $E_INTER -an -f mpeg2video -y /dev/null
+if [ "$SOURCEFILE" == "" ] && [ "$TARGETFILE" == "" ]; then
+    echo ''
+    echo -pass 1 -vcodec mpeg2video -maxrate $VBV_MBR -bufsize $VBV_MBS -g $E_MIK -bf $E_MBF -bidir_refine 0 -b_strategy $E_ABF -brd_scale $E_SBF -b_sensitivity $E_DBF -dc $E_DC -q:v $E_FQ -intra_vlc true -intra_matrix $E_INTRA -inter_matrix $E_INTER -an -f mpeg2video
 
-# Second pass
-ffmpeg -hide_banner -i "${SOURCEFILE}" -pass 2 -vcodec mpeg2video -b:v $E_BR -maxrate $VBV_MBR -bufsize $VBV_MBS -g $E_MIK -bf $E_MBF -bidir_refine 0 -sc_threshold $E_TSD -b_sensitivity $E_DBF -me_range $E_RME -mpv_flags mv0+naq -mv0_threshold 0 -mbd $E_RDO -mbcmp $E_CMB -precmp $E_CMP -subcmp $E_CMP -cmp $E_CMP -skip_cmp $E_CMS -dia_size $E_DIA -pre_dia_size $E_DIA -last_pred $E_AMP -dc $E_DC -lmin $E_MLM -mblmin $E_MBL -qmin $E_MQ -qcomp $E_VQ -intra_vlc true -intra_matrix $E_INTRA -inter_matrix $E_INTER -f mpeg2video -color_primaries 5 -color_trc 5 -colorspace 5 -color_range 1 -aspect $E_DAR -y "${TARGETFILE}"
+    echo ''
+    echo -pass 2 -vcodec mpeg2video -b:v $E_BR -maxrate $VBV_MBR -bufsize $VBV_MBS -g $E_MIK -bf $E_MBF -bidir_refine 0 -sc_threshold $E_TSD -b_sensitivity $E_DBF -me_range $E_RME -mpv_flags mv0+naq -mv0_threshold 0 -mbd $E_RDO -mbcmp $E_CMB -precmp $E_CMP -subcmp $E_CMP -cmp $E_CMP -skip_cmp $E_CMS -dia_size $E_DIA -pre_dia_size $E_DIA -last_pred $E_AMP -dc $E_DC -lmin $E_MLM -mblmin $E_MBL -qmin $E_MQ -qcomp $E_VQ -intra_vlc true -intra_matrix $E_INTRA -inter_matrix $E_INTER -f mpeg2video -color_primaries 5 -color_trc 5 -colorspace 5 -color_range 1 -aspect $E_DAR -s $E_SZE
+
+else
+    # First pass
+    ffmpeg -hide_banner -i "${SOURCEFILE}" -pass 1 -vcodec mpeg2video -maxrate $VBV_MBR -bufsize $VBV_MBS -g $E_MIK -bf $E_MBF -bidir_refine 0 -b_strategy $E_ABF -brd_scale $E_SBF -b_sensitivity $E_DBF -dc $E_DC -q:v $E_FQ -intra_vlc true -intra_matrix $E_INTRA -inter_matrix $E_INTER -an -f mpeg2video -y /dev/null
+
+    # Second pass
+    ffmpeg -hide_banner -i "${SOURCEFILE}" -pass 2 -vcodec mpeg2video -b:v $E_BR -maxrate $VBV_MBR -bufsize $VBV_MBS -g $E_MIK -bf $E_MBF -bidir_refine 0 -sc_threshold $E_TSD -b_sensitivity $E_DBF -me_range $E_RME -mpv_flags mv0+naq -mv0_threshold 0 -mbd $E_RDO -mbcmp $E_CMB -precmp $E_CMP -subcmp $E_CMP -cmp $E_CMP -skip_cmp $E_CMS -dia_size $E_DIA -pre_dia_size $E_DIA -last_pred $E_AMP -dc $E_DC -lmin $E_MLM -mblmin $E_MBL -qmin $E_MQ -qcomp $E_VQ -intra_vlc true -intra_matrix $E_INTRA -inter_matrix $E_INTER -f mpeg2video -color_primaries 5 -color_trc 5 -colorspace 5 -color_range 1 -aspect $E_DAR -s $E_SZE -y "${TARGETFILE}"
+fi
 
 ```
