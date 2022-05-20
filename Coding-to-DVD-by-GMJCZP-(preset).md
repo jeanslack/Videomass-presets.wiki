@@ -105,7 +105,6 @@ E_TSD=-30000
 #---------------------------------------------------------------
 #                      Motion estimation settings
 #---------------------------------------------------------------
-
 # Range for motion estimation (me_range) [0;9999]
 E_RME=0
 
@@ -154,7 +153,6 @@ E_DC=9
 #---------------------------------------------------------------
 #                      Matrices
 #---------------------------------------------------------------
-
 # MPEG (default matrix for any bitrate)
 E_INTRA=8,16,19,22,26,27,29,34,16,16,22,24,27,29,34,37,19,22,26,27,29,34,34,38,22,22,26,27,29,34,37,40,22,26,27,29,32,35,40,48,26,27,29,32,35,40,48,58,26,27,29,34,38,46,56,69,27,29,35,38,46,56,69,83
 
@@ -213,7 +211,6 @@ E_INTER=16,20,24,28,36,42,46,52,20,24,28,36,42,46,52,58,24,28,36,42,46,52,58,62,
 #---------------------------------------------------------------
 #                      FFmpeg CLI
 #---------------------------------------------------------------
-
 # First pass
 ffmpeg -hide_banner -i "${SOURCEFILE}" -pass 1 -vcodec mpeg2video -maxrate $VBV_MBR -bufsize $VBV_MBS -g $E_MIK -bf $E_MBF -bidir_refine 0 -b_strategy $E_ABF -brd_scale $E_SBF -b_sensitivity $E_DBF -dc $E_DC -q:v $E_FQ -intra_vlc true -intra_matrix $E_INTRA -inter_matrix $E_INTER -an -f mpeg2video -y /dev/null
 
