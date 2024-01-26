@@ -1,6 +1,8 @@
 ***
 #### This page is intended for those who want to create and publish their own presets or propose improvements to existing ones.
 ***
+### A quick note
+For clarity, a Videomass **presets** is a file in JSON (JavaScript Object Notation) code but with a `.prst` format extension that can be created from scratch by each user, or imported or exported, for example, in another drive from the Videomass Presets Manager. Each preset can contain zero to multiple profiles (0, 10, or 20, etc.). Each **profile**, appropriately written, contains the data necessary to allow Videomass to translate them into FFmpeg code and execute them as sub-processes. So, each profile has the following elements: `Name`, `Description`, `First_pass`, `Second_pass`, `Supported_list», "Output_extension`.
 
 If you want to contribute to the development of [Videomass](https://github.com/jeanslack/Videomass) presets and their publication on this repository, you can do it by choosing one of the following ways:
 
